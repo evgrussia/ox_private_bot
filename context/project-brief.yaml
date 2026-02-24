@@ -1,0 +1,76 @@
+# context/project-brief.yaml
+# Источник идеи: https://docs.google.com/document/d/1-HnWklSByHgDe22kIrmsBwpw23TUA-jxlKQ1qSZ0M9w
+
+project_brief:
+  name: "OX Private Bot"
+  goal: "Telegram-бот для управления подпиской и доступом в закрытый клуб через воронку: анкетирование → оплата → выдача доступа"
+  target_users:
+    primary: "Владельцы/администраторы закрытого клуба"
+    secondary: "Потенциальные и действующие участники клуба"
+
+  scope:
+    in:
+      - "Application Phase: настраиваемая анкета (вопросы задаёт админ), ручная модерация в течение 24ч"
+      - "Payment Phase: 3 тарифа подписки (3 мес/$650, 6 мес/$1000, 12 мес/$1500), оплата USDT (TRC20, TON) + СБП (YooKassa)"
+      - "Blockchain Monitoring: собственный мониторинг блокчейнов TRON и TON для верификации платежей"
+      - "Access Phase: одноразовые инвайт-ссылки в приватный канал и чат, валидны 24ч, переиспользуемые"
+      - "Subscription Management: авто-уведомление перед истечением + ручное продление"
+      - "Lifetime Status: присвоение вручную админом ИЛИ автоматически по условиям"
+      - "Admin Panel (web): управление пользователями, настройка анкеты, просмотр заявок (approve/reject), финансовая аналитика, воронка конверсии (13 событий), экспорт CSV/Excel"
+      - "Real-time уведомления в админ-каналы (заявки, платежи, проблемы)"
+      - "User states: new → applied → approved → rejected → paid → active → expired → lifetime → banned"
+    out:
+      - "Оплата банковскими картами (запланировано на будущее)"
+      - "Реферальная механика (запланировано на будущее)"
+      - "Мобильное приложение"
+      - "Автоматическая модерация анкет (только ручная)"
+
+  clarifications:
+    payments:
+      crypto_verification: "Собственный мониторинг блокчейнов (TRON API + TON API), без сторонних сервисов"
+      fiat: "СБП через YooKassa"
+    questionnaire: "Настраиваемый набор вопросов — админ может добавлять/редактировать/удалять вопросы"
+    subscription_renewal:
+      notification: "Автоматическое уведомление перед истечением подписки"
+      renewal: "Ручное продление пользователем через бота"
+    lifetime_status:
+      manual: "Админ может назначить вручную"
+      automatic: "Автоматическое присвоение по заданным условиям (настраиваемые правила)"
+    scale: "~1000 пользователей/заявок в месяц"
+
+  constraints:
+    - "Telegram-first подход: основной интерфейс — Telegram-бот"
+    - "Криптоплатежи: USDT через TRC20 и TON сети"
+    - "СБП как альтернативный метод оплаты (RU)"
+    - "Ручная модерация заявок администраторами"
+    - "Инвайт-ссылки одноразовые, срок действия 24 часа"
+
+  tech_stack:
+    bot: "Python + aiogram 3.x (Telegram Bot API)"
+    backend: "Django 5 + DRF (Admin Panel API)"
+    frontend: "React 18 + Vite (Admin Panel UI)"
+    database: "PostgreSQL"
+    payments:
+      crypto: "USDT (TRC20 via TRON API, TON via TON API)"
+      fiat: "СБП через YooKassa"
+    infrastructure: "Docker, Nginx"
+
+  starter_template:
+    reference: "context/STARTER-TEMPLATE.md"
+    status: "Файл отсутствует — проект строится с нуля"
+    components_keep: []
+    components_modify: []
+    components_remove: []
+    components_add:
+      - "telegram_bot — Telegram-бот (aiogram 3.x, воронка, состояния)"
+      - "users — модель пользователей с состояниями подписки"
+      - "applications — анкеты и модерация"
+      - "payments — обработка платежей (crypto + СБП)"
+      - "subscriptions — управление тарифами и подписками"
+      - "invites — генерация и валидация инвайт-ссылок"
+      - "analytics — воронка конверсии, финансовая аналитика"
+      - "notifications — уведомления в админ-каналы"
+      - "admin_panel — веб-интерфейс администратора (React)"
+
+  created_at: "2026-02-24"
+  created_by: "Orchestrator Agent"

@@ -1,0 +1,95 @@
+# Checkpoint #2 — Design Phase
+# Проект: OX Private Bot
+
+checkpoint:
+  id: "CP-002-design-2026-02-24"
+  created_at: "2026-02-24"
+  created_by: "Orchestrator Agent"
+
+  phase: "Design"
+  status: "completed"
+
+  summary: |
+    Design Phase завершена. Созданы 11 документов (200+ KB):
+    UX: 10 user flows (Mermaid), IA (16 FSM states, 15 страниц админки), 15 wireframes (ASCII), interaction patterns.
+    UI: Design system (тёмно-синий #0F1629 + золотой #D4A853), ~170 CSS tokens, Tailwind config, 25+ компонентов с TypeScript Props, responsive guidelines, WCAG 2.1 AA.
+    Content: Voice & Tone (консьерж клуба), 20 терминов glossary, 100+ UX текстов (34 сообщения бота, 8 empty states, 7 модалок, 17 тостов, 8 уведомлений в админ-канал).
+
+  participating_agents:
+    - agent: "UX"
+      contribution: "User Flows (10), IA, Wireframes (15), Interaction Patterns"
+    - agent: "UI"
+      contribution: "Design Foundations, Design Tokens, Component Library (25+), Responsive Guidelines"
+    - agent: "Content"
+      contribution: "Voice & Tone, Content Guidelines, UX Copy Patterns (100+ текстов)"
+
+  artifacts:
+    - path: "docs/design/user-flows.md"
+      status: "created"
+      summary: "10 User Flows с Mermaid-диаграммами, error paths, edge cases"
+    - path: "docs/design/information-architecture.md"
+      status: "created"
+      summary: "Bot FSM (16 states), Admin Panel sitemap (15 pages), labeling system"
+    - path: "docs/design/wireframes.md"
+      status: "created"
+      summary: "8 ASCII wireframes Admin Panel + 7 Telegram Bot mockups"
+    - path: "docs/design/interaction-patterns.md"
+      status: "created"
+      summary: "6 Bot patterns + 7 Admin patterns + 5 общих + micro-interactions"
+    - path: "docs/design/design-foundations.md"
+      status: "created"
+      summary: "Цвета, типографика, spacing, shadows, grid system"
+    - path: "docs/design/design-tokens.md"
+      status: "created"
+      summary: "~170 CSS vars + Tailwind config + custom plugin"
+    - path: "docs/design/component-library.md"
+      status: "created"
+      summary: "25+ компонентов с TS Props, states, variants, a11y"
+    - path: "docs/design/responsive-guidelines.md"
+      status: "created"
+      summary: "5 breakpoints, adaptations, WCAG 2.1 AA, Telegram formatting"
+    - path: "docs/design/voice-and-tone.md"
+      status: "created"
+      summary: "Brand personality, 12 tone variations"
+    - path: "docs/design/content-guidelines.md"
+      status: "created"
+      summary: "5 principles, style guide, glossary (20 терминов)"
+    - path: "docs/design/ux-copy-patterns.md"
+      status: "created"
+      summary: "100+ текстов: 34 сообщения бота, админка, уведомления"
+
+  decisions:
+    - id: "DEC-003"
+      decision: "Премиальная палитра: тёмно-синий #0F1629 + золотой accent #D4A853"
+      rationale: "Соответствует ценовому сегменту $650-$1500 и позиционированию закрытого клуба"
+      stakeholder: "UI Agent"
+    - id: "DEC-004"
+      decision: "Inter (sans) + JetBrains Mono (mono), Tailwind CSS + CSS Custom Properties"
+      rationale: "Современные читаемые шрифты, utility-first подход для быстрой разработки"
+      stakeholder: "UI Agent"
+    - id: "DEC-005"
+      decision: "Обращение на вы (маленькая буква), тон — цифровой консьерж"
+      rationale: "Уважительно, но без официоза; соответствует премиум-сегменту"
+      stakeholder: "Content Agent"
+    - id: "DEC-006"
+      decision: "16 FSM states для бота, sidebar navigation для Admin Panel"
+      rationale: "Покрывает все user states и transitions; sidebar — стандарт для admin-панелей"
+      stakeholder: "UX Agent"
+
+  next_actions:
+    - action: "System Design и ADRs"
+      agent: "Architect"
+      priority: 1
+    - action: "Data Model (ER-диаграммы, API contracts)"
+      agent: "Data"
+      priority: 2
+    - action: "Security requirements и Threat Model"
+      agent: "Security"
+      priority: 3
+
+  blockers: []
+
+  metrics:
+    completion_percentage: 100
+    documents_created: 11
+    decisions_made: 4

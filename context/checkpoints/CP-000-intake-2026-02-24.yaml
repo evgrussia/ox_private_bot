@@ -1,0 +1,58 @@
+# Checkpoint #0 — Intake
+# Проект: OX Private Bot
+
+checkpoint:
+  id: "CP-000-intake-2026-02-24"
+  created_at: "2026-02-24"
+  created_by: "Orchestrator Agent"
+
+  phase: "Intake"
+  status: "completed"
+
+  summary: |
+    Проект инициализирован на основе технической спецификации из Google Docs.
+    OX Private Bot — Telegram-бот для управления подпиской в закрытый клуб.
+    Воронка: анкета → модерация → оплата (USDT TRC20/TON + СБП) → инвайт-ссылки.
+    3 тарифа: 3 мес/$650, 6 мес/$1000, 12 мес/$1500.
+    Веб-админка: управление пользователями, аналитика, воронка конверсии.
+    Стартовый шаблон (STARTER-TEMPLATE.md) отсутствует — проект строится с нуля.
+
+  participating_agents:
+    - agent: "Orchestrator"
+      contribution: "Анализ идеи, создание Project Brief, инициализация Context Store"
+
+  artifacts:
+    - path: "context/project-brief.yaml"
+      status: "created"
+      summary: "Project Brief с описанием scope, constraints, tech stack"
+
+  decisions:
+    - id: "DEC-001"
+      decision: "Tech stack: aiogram 3.x + Django 5 + DRF + React 18 + PostgreSQL"
+      rationale: "Стандартный стек для Telegram-ботов с веб-админкой, соответствует описанию в спецификации"
+      stakeholder: "Orchestrator Agent"
+    - id: "DEC-002"
+      decision: "Проект строится с нуля (без Starter Template)"
+      rationale: "STARTER-TEMPLATE.md отсутствует в репозитории"
+      stakeholder: "Orchestrator Agent"
+
+  next_actions:
+    - action: "Создать Vision Document"
+      agent: "Product"
+      priority: 1
+    - action: "Создать PRD для MVP"
+      agent: "Product"
+      priority: 2
+    - action: "Исследовать конкурентов и платёжные решения"
+      agent: "Research"
+      priority: 3
+    - action: "Определить метрики и tracking plan"
+      agent: "Analytics"
+      priority: 4
+
+  blockers: []
+
+  metrics:
+    completion_percentage: 100
+    documents_created: 1
+    decisions_made: 2
